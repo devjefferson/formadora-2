@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>CEP (ViaCEP)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 16px; display: grid; gap: 12px;">
+    <ion-item lines="none">
+      <ion-label position="stacked">Digite o CEP</ion-label>
+      <ion-input
+        type="text"
+        inputmode="numeric"
+        placeholder="Ex: 01001000"
+        maxlength="9"
+        [(ngModel)]="cep"
+        (ngModelChange)="onModelChange($event)"
+        (ionBlur)="onBlur()"
+        (keyup.enter)="loadCep()"
+      ></ion-input>
+    </ion-item>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <ion-button (click)="loadCep()" [disabled]="loading">{{ loading ? 'Carregando...' : 'Buscar CEP' }}</ion-button>
+      <ion-button routerLink="/tabs/tab1" color="medium">Voltar à Apresentação</ion-button>
+    </div>
+
+    <div *ngIf="error" style="color: var(--ion-color-danger);">{{ error }}</div>
+
+    <ion-card *ngIf="data as d">
+      <ion-card-header>
+        <ion-card-title>Dados do CEP: {{ d.cep }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item>
+            <ion-label><strong>Logradouro:</strong> {{ d.logradouro }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label><strong>Bairro:</strong> {{ d.bairro }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label><strong>Cidade:</strong> {{ d.localidade }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label><strong>UF:</strong> {{ d.uf }}</ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label><strong>DDD:</strong> {{ d.ddd }}</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <ion-button routerLink="/perfil" color="secondary">Ir para Identificação</ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,17 +1,39 @@
 <ion-header [translucent]="true">
-  <ion-toolbar>
+  <ion-toolbar color="primary">
     <ion-title>
-      Tab 1
+      Apresentação
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="welcome-content">
   <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
+    <ion-toolbar color="primary">
+      <ion-title size="large">Apresentação</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <section class="welcome-hero">
+    <ion-avatar class="hero-avatar">
+      <img src="assets/unisuam-logo-png_seeklogo-173327.png" alt="Avatar" />
+    </ion-avatar>
+    <h1>Bem-vindo!</h1>
+    <p class="subtitle">Explore as funcionalidades do app</p>
+  </section>
+
+  <ion-card class="welcome-card">
+    <ion-card-content>
+      <p class="card-text">Escolha uma das opções abaixo:</p>
+      <div class="button-group">
+        <ion-button size="large" routerLink="/cep">
+          <ion-icon slot="start" name="location-outline"></ion-icon>
+          Página CEP
+        </ion-button>
+        <ion-button size="large" color="secondary" fill="outline" routerLink="/perfil">
+          <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+          Identificação
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
 </ion-content>

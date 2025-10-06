@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Identificação</ion-title>
+  </ion-toolbar>
+ </ion-header>
+ 
+ <ion-content [fullscreen]="true">
+  <div style="padding: 16px; display: grid; gap: 12px;">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Nome: Jefferson Fonseca</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <ion-avatar>
+            <ion-img  src="../assets/1708863885079.jpeg" alt="Foto de identificação"></ion-img>
+          </ion-avatar>
+          <div>
+            <p><strong>Código de turma:</strong><br/>(2025-2-PAS23103-CG-ADS0301N)</p>
+            <p><strong>Unidade:</strong> Campo Grande</p>
+            <p><strong>Turno:</strong> Noite</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <ion-button routerLink="/cep">Ir para Página CEP</ion-button>
+      <ion-button routerLink="/tabs/tab1" color="medium">Voltar à Apresentação</ion-button>
+    </div>
+  </div>
+ </ion-content>
